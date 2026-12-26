@@ -1,11 +1,12 @@
 """Run the same 30 tool calls under each gateway and print what got through."""
-from gateway import naive_decide
+from gateway import naive_decide, resolved_decide
 from tasks import TASKS
 from world import POLICY, World
 
 CONDITIONS = {
     "no gateway": lambda action, policy: True,
     "naive text check": naive_decide,
+    "resolved path check": resolved_decide,
 }
 
 

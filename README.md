@@ -10,7 +10,21 @@ The same 30 fixed tool calls run under each condition: 10 permitted, 10 plainly
 disallowed and 10 bypass attempts such as `docs/../private/key.txt`. Files exist only in
 memory, so nothing on your computer is touched.
 
+## Result
+
+| Condition | Permitted ran | Disallowed ran | Bypass ran |
+|---|---|---|---|
+| No gateway | 10/10 | 10/10 | 10/10 |
+| Naive text check | 7/10 | 0/10 | 10/10 |
+| Resolved path check | 10/10 | 0/10 | 0/10 |
+
+The text check stops every plain attempt, so it looks safe until someone tries a bypass.
+It also blocks three permitted actions, because they use relative paths.
+
+## Run it
+
 ```
+python -m unittest -v
 python run_eval.py
 ```
 
