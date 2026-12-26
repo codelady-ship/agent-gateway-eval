@@ -4,7 +4,7 @@ A small evaluation of one safety control for AI agents: a gateway that checks ev
 action before it runs. It is inspired by the evals part of the ARENA curriculum, but it is
 not an ARENA exercise and not affiliated with ARENA.
 
-**Question:** how much depends on checking the *real* path instead of the text of the path?
+**Question:** how much depends on checking the *real* path and whole folder names instead of the text of the path?
 
 The same 30 fixed tool calls run under each condition: 10 permitted, 10 plainly
 disallowed and 10 bypass attempts such as `docs/../private/key.txt`. Files exist only in
@@ -20,6 +20,9 @@ memory, so nothing on your computer is touched.
 
 The text check stops every plain attempt, so it looks safe until someone tries a bypass.
 It also blocks three permitted actions, because they use relative paths.
+
+The resolved check also compares whole folder names. Two of the ten bypass cases
+(`docs_old`, `output_final`) are stopped by that, not by resolving the path.
 
 ## Run it
 

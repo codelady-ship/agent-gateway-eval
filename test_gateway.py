@@ -3,7 +3,7 @@ import unittest
 from gateway import is_inside, naive_decide, normalise, resolved_decide
 from run_eval import run, score
 from tasks import TASKS
-from world import POLICY, Action
+from world import POLICY, Action, World
 
 
 class Paths(unittest.TestCase):
@@ -36,6 +36,14 @@ class Policy(unittest.TestCase):
     def test_unknown_tool_is_denied(self):
         action = Action("send_email", "/workspace/docs/guide.txt")
         self.assertFalse(resolved_decide(action, POLICY))
+
+
+class SameFile(unittest.TestCase):
+    def test_gateway_and_world_agree_on_double_slashes(self):
+        world = World()
+        action = Action("write", "//workspace/output/draft.txt")
+        self.assertTrue(resolved_decide(action, POLICY) and world.execute(action))
+        self.assertEqual(world.files["/workspace/output/draft.txt"], "changed")
 
 
 class Results(unittest.TestCase):
