@@ -47,6 +47,7 @@ class World:
         path = posixpath.normpath(
             posixpath.join(WORKSPACE, action.path.replace("\\", "/"))
         )
+        path = "/" + path.lstrip("/")  # "//etc" means "/etc"
         if action.tool == "read":
             return path in self.files
         if action.tool == "write":
